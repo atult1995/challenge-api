@@ -1,0 +1,29 @@
+# automated ci pipeline
+
+# Trigger the pipeline on push workflow
+
+on:
+  push:
+    branches: ["main"]
+
+jobs:
+  test-and-list:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step1: Clone your repo on github runner
+      - name: checkout repo code
+        uses: actions/checkout@v4
+      # Step2: Setup Node.js run time environment
+      - name: set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      # Step3: Install Dependencies
+      - name: install dependencies
+        run: npm ci
+      # Step4: Run application tests (if you have test configured)
+      - name: Run unit test
+        run: npm test --if-present

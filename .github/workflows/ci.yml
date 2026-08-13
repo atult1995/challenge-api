@@ -8,7 +8,7 @@ on:
     branches: ["main"]
 
 jobs:
-  test-and-list:
+  test-and-lint:
     runs-on: ubuntu-latest
 
     steps:
@@ -55,5 +55,6 @@ jobs:
           push: true
           # Tags the image as 'latest' and with the specific Git commit SHA for version tracking
           tags: |
-            ${{ secrets.DOCKERHUB_USERNAME }}/my-app:latest
-            ${{ secrets.DOCKERHUB_USERNAME }}/my-app:${{ github.sha }}
+            ${{ secrets.DOCKERHUB_USERNAME }}/challenge-api:latest
+            ${{ secrets.DOCKERHUB_USERNAME }}/challenge-api:${{ github.sha }}
+    needs: test-and-lint
